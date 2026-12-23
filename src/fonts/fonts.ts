@@ -1,10 +1,9 @@
 import localFont from 'next/font/local'
 
-// Without these ranges the browser shows the default of the file, Condensed Thin.
+// Only the one style of the design. The variable file with every style is five times as large.
 export const bagoss = localFont({
-  src: './bagoss-variable.woff2',
-  weight: '200 800',
-  declarations: [{ prop: 'font-stretch', value: '60% 160%' }],
+  src: './bagoss-regular.woff2',
+  weight: '400',
   variable: '--font-bagoss',
 })
 

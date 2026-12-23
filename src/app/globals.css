@@ -42,7 +42,6 @@ h1,
 h2 {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-stretch: 100%;
   letter-spacing: var(--tracking-heading);
 }
 
