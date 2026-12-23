@@ -1,0 +1,96 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.middleGlow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--glow-middle);
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.middleGlow[data-visible='true'] {
+  opacity: 1;
+}
+
+.main {
+  /* Both equal Figma at 665px high, and shrink on a shorter screen to keep the button in view. */
+  --gap: clamp(var(--space-6), 20svh - 85px, var(--space-12));
+  --cube-height: clamp(80px, 100svh - 366px - 3 * var(--gap), var(--size-cube-medium));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--gap);
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: var(--content-width);
+  margin-block: auto;
+}
+
+.cube {
+  position: absolute;
+  inset: 0;
+  bottom: auto;
+  display: flex;
+  justify-content: center;
+  height: var(--cube-height);
+}
+
+.swiper {
+  width: 100%;
+  cursor: grab;
+}
+
+.swiper:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swiper :global(.swiper-wrapper) {
+    transition-duration: 0ms !important;
+  }
+}
+
+.story {
+  min-height: 149px;
+  margin-top: calc(var(--cube-height) + var(--gap) + 1px);
+  padding-inline: var(--gutter);
+  font-family: var(--font-heading);
+  font-size: var(--text-story);
+  line-height: var(--text-story-leading);
+  letter-spacing: var(--tracking-heading);
+  text-align: center;
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--gap);
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-indicator-off);
+  transition: background-color var(--duration-base) ease;
+}
+
+.dots span[data-active='true'] {
+  background: var(--color-indicator);
+}
+
+.action {
+  width: 100%;
+  max-width: var(--content-width);
+  padding: 38px var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+}
