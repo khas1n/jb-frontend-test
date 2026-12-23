@@ -1,7 +1,7 @@
 'use client'
 
 import type { FC } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import { AppHeader } from '@/components/app-header'
@@ -36,9 +36,12 @@ const QUESTIONS = {
   },
 } as const
 
-export const FormView: FC = () => {
+interface FormProps {
+  isEmailAddress?: boolean
+}
+
+const Form: FC<FormProps> = ({ isEmailAddress = false }) => {
   const router = useRouter()
-  const isEmailAddress = useSearchParams().get('step') === 'email'
   const startOver = useStartOver()
   const { answers, saveAnswers } = useAnswers()
 
@@ -147,3 +150,12 @@ export const FormView: FC = () => {
     </PageTransition>
   )
 }
+
+const FormAtAddress: FC = () => <Form isEmailAddress={useSearchParams().get('step') === 'email'} />
+
+/** The address is unknown at build time, but a fresh visit has no answers yet, so it always starts at the first step. */
+export const FormView: FC = () => (
+  <Suspense fallback={<Form />}>
+    <FormAtAddress />
+  </Suspense>
+)
