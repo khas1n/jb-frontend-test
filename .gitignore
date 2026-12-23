@@ -1,0 +1,34 @@
+# dependencies
+/node_modules/
+
+# next.js
+/.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.log
+
+# local material and working setup
+/brief/
+/AGENTS.md
+/.mcp.json
+/.claude/*
+!/.claude/README.md
+!/.claude/agents/
+!/.claude/skills/
+
+# test output
+/test-results/
+/playwright-report/
+
+# local knowledge graph of the code
+/graphify-out/

@@ -1,0 +1,95 @@
+:root {
+  /* Colour */
+  --color-background: #0c0d10;
+  --color-glow: #222737;
+  --color-text: #fafafa;
+  --color-text-muted: rgb(250 250 250 / 50%);
+  --color-accent: #cdaaff;
+  --color-indicator: #b488f2;
+  --color-indicator-off: rgb(250 250 250 / 25%);
+  --color-caret: #6dddff;
+  --color-on-light: #0c0d10;
+  --color-surface-light: #fafafa;
+  --color-surface-subtle: rgb(255 255 255 / 5%);
+  --color-ring: rgb(255 255 255 / 10%);
+  --color-border: rgb(255 255 255 / 60%);
+  --color-placeholder: rgb(255 255 255 / 60%);
+  --gradient-highlight: linear-gradient(90deg, #fabbff 0%, #b179ff 35%, #6dddff 83%);
+  --glow-middle: radial-gradient(
+    ellipse max(206px, 30vw) 281px at 50% 205px,
+    var(--color-glow),
+    var(--color-background)
+  );
+  --glow-top: radial-gradient(ellipse max(378px, 50vw) 494px at 50% -7px, var(--color-glow), var(--color-background));
+
+  /* Type */
+  --font-heading: var(--font-bagoss), sans-serif;
+  --font-body: var(--font-sohne), sans-serif;
+  --text-title: clamp(1.4rem, 7.2vw, 1.75rem);
+  --text-title-leading: round(up, 1.2em, 1px); /* Figma draws every line a whole number of pixels high */
+  --text-story: 1.375rem;
+  --text-story-leading: round(up, 1.25em, 1px);
+  --text-prompt: 1.1875rem;
+  --text-prompt-leading: round(up, 1.2em, 1px);
+  --text-body: 1rem;
+  --text-body-leading: 1.35;
+  --text-caption: 0.75rem;
+  --tracking-heading: 0.01em;
+  --tracking-body: 0.02em;
+
+  /* Space */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-title: 31px;
+  --gutter: var(--space-5);
+  --content-width: 390px;
+
+  /* Size and shape */
+  --size-cube-large: 290px;
+  --size-cube-medium: 155px;
+  --size-cube-small: 31px;
+  --size-control: 60px;
+  --size-icon-button: 46px;
+  --size-header: 86px;
+  --radius-field: 18px;
+  --radius-button: 19px;
+  --radius-full: 999px;
+  --shadow-control: 0 4px 20px rgb(0 0 0 / 5%);
+
+  /* Our own additions, not in Figma */
+  --color-text-quiet: rgb(250 250 250 / 78%);
+  --color-accent-hover: #dcc4ff;
+  --color-error: #ffa8b0;
+  --color-ice: #8ee5ff;
+  --gradient-light: linear-gradient(90deg, #fabbff00, #fabbff 30%, #e4d0ff 50%, #8ee5ff 70%, #8ee5ff00);
+  --gradient-sheen: linear-gradient(105deg, transparent 20%, #f3e4ff 42%, #ffffff 50%, #c4efff 58%, transparent 80%);
+  --gradient-halo: radial-gradient(closest-side, rgb(177 121 255 / 24%) 35%, rgb(177 121 255 / 8%) 68%, transparent);
+  /* Dark enough for white letters on the whitest spot of the cube. */
+  --color-glass: rgb(12 13 32 / 82%);
+  --shadow-text: 0 0 2px rgb(12 13 40 / 90%), 0 0 10px rgb(12 13 40 / 90%);
+  --size-light: 220px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 600ms;
+}
+
+/* Figma has no desktop design. */
+@media (min-width: 48em) and (min-height: 45em) {
+  :root {
+    --text-title: 2.125rem;
+    --text-story: 1.625rem;
+    --text-prompt: 1.625rem;
+    --text-caption: 0.875rem;
+    --space-title: 56px;
+    --content-width: 480px;
+    --size-cube-large: 350px;
+    --size-cube-medium: 200px;
+    --size-cube-small: 48px;
+  }
+}

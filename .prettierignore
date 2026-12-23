@@ -1,0 +1,8 @@
+.next
+brief
+.claude
+AGENTS.md
+skills-lock.json
+pnpm-lock.yaml
+next-env.d.ts
+src/components/cube/cube-spin.json

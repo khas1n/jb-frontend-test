@@ -1,0 +1,61 @@
+/* Page changes, played by <ViewTransition>. The cube and the header travel, the rest fades. */
+::view-transition-group(.cube) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+/* Hidden by itself and not by the end of an animation, or iOS shows the old page again before the new one is in place. */
+::view-transition-old(*) {
+  opacity: 0;
+  animation: leave var(--duration-base) ease;
+}
+
+::view-transition-old(.page-forward),
+::view-transition-old(.page-back) {
+  animation: leave var(--duration-press) var(--ease-out);
+}
+
+::view-transition-new(.page-forward) {
+  --page-offset: 16px;
+
+  animation: page-in var(--duration-slow) var(--ease-out);
+}
+
+::view-transition-new(.page-back) {
+  --page-offset: -16px;
+
+  animation: page-in var(--duration-slow) var(--ease-out);
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Waits until the old page has gone, so two texts never overlap. */
+@keyframes page-in {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateX(var(--page-offset));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-name: none;
+  }
+
+  ::view-transition-new(.page-forward),
+  ::view-transition-new(.page-back) {
+    --page-offset: 0px;
+  }
+}
+
+/* Otherwise the new page covers the cube while the opinions come out from behind it. */
+@media (min-width: 64em) {
+  ::view-transition-group(cube) {
+    z-index: 1;
+  }
+}

@@ -1,0 +1,84 @@
+@import '@ui-sdk/core/layer.css';
+@import '../styles/tokens.css';
+@import '../styles/transitions.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-background);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed, so it stays still while pages change and scroll. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--glow-top);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: var(--tracking-heading);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Not on body: an inherited em keeps the size of the body. */
+p,
+a,
+label,
+button,
+input {
+  letter-spacing: var(--tracking-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* KeyboardSupport focuses the heading, but it is not a control. */
+h1:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, input):focus-visible {
+    animation: focus-in var(--duration-press) var(--ease-out);
+  }
+}
+
+@keyframes focus-in {
+  from {
+    outline-color: transparent;
+    outline-offset: 12px;
+  }
+}
