@@ -1,0 +1,152 @@
+/* On a phone one swipe goes far, so the opinions need more room. */
+.track {
+  --scroll-length: 560svh;
+}
+
+/* A normal page that grows with its content. When the stage fits the screen, it is pinned while the track scrolls. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 28px;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--content-width);
+  height: var(--size-cube-large);
+  margin-block: auto var(--space-title);
+  isolation: isolate;
+}
+
+.cube {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}
+
+.cube::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -35%;
+  background: var(--gradient-halo);
+  opacity: var(--voice, 0);
+  will-change: opacity; /* drawing this large light again in every frame is slow */
+}
+
+.title,
+.action {
+  position: relative;
+}
+
+.title {
+  max-width: var(--content-width);
+  padding-inline: 22px;
+  font-size: var(--text-title);
+  line-height: var(--text-title-leading);
+  text-align: center;
+  opacity: calc(1 - var(--listening, 0) * 0.35);
+}
+
+/* Figma stretches the gradient over the whole text box, so the word shows only its first half. */
+.highlight {
+  display: inline-block;
+  background: var(--gradient-highlight) calc(10% + var(--handover, 0) * 75%) 0 / 244% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+.action {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-top: auto;
+  padding: var(--space-6) var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.action::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60% -10%;
+  background: var(--gradient-halo);
+  mask-image: linear-gradient(
+    #000 45%,
+    transparent 72%
+  ); /* gone at the end of the page, or iOS shows a cut when it bounces */
+  opacity: var(--handover, 0);
+  transform: translateY(calc((1 - var(--handover, 0)) * -45svh));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.action > * {
+  --sheen: var(--handover, 0);
+
+  scale: calc(1 + var(--handover, 0) * 0.03);
+  will-change: scale;
+}
+
+@media (min-width: 375px) {
+  .action {
+    padding-top: 44px;
+  }
+}
+
+/* em, so these conditions also hold for people who enlarge text. */
+@media (min-width: 18em) and (min-height: 35.5em), (min-width: 375px) and (min-width: 18em) and (min-height: 33em) {
+  /* Without the scene there is nothing to see in this scroll. */
+  .track:has([data-speaking])::after {
+    content: '';
+    display: block;
+    height: var(--scroll-length);
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: clip;
+  }
+
+  .main,
+  .visual {
+    min-height: 0;
+  }
+
+  .visual {
+    flex: 1;
+    height: auto;
+    max-height: var(--size-cube-large);
+  }
+}
+
+@media (min-width: 64em) {
+  .track {
+    --scroll-length: 420svh;
+  }
+}
+
+/* Very large text no longer fits around the cube, so it becomes a plain list. */
+@media (max-width: 18em) {
+  .visual {
+    display: grid;
+    place-items: center;
+    height: auto;
+  }
+
+  .visual > * {
+    grid-area: 1 / 1;
+  }
+}
