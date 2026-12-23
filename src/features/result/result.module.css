@@ -1,0 +1,61 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-6) var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.cube {
+  height: calc(var(--size-cube-small) - 1px);
+  margin-block: 1px;
+}
+
+.message,
+.contact {
+  width: 100%;
+  max-width: calc(var(--content-width) - 2 * var(--gutter));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin-top: var(--space-6);
+  font-family: var(--font-heading);
+  font-size: var(--text-prompt);
+  line-height: var(--text-prompt-leading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.message + .message {
+  margin-top: 30px;
+}
+
+.contact {
+  margin-top: var(--space-3);
+  color: var(--color-placeholder);
+}
+
+.action {
+  width: 100%;
+  max-width: calc(var(--content-width) - 2 * var(--gutter));
+  margin-top: auto;
+  padding-top: var(--space-8);
+}
+
+@media (min-width: 48em) and (min-height: 45em) {
+  .main {
+    justify-content: center;
+    padding-bottom: calc(var(--size-header) + var(--space-6));
+  }
+
+  .action {
+    margin-top: var(--space-4);
+  }
+}

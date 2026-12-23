@@ -1,0 +1,66 @@
+.screen {
+  /* 24px at the height of the design, and less on a small phone, so the field still fits above its keyboard. */
+  --gap: clamp(var(--space-3), 12svh - 55px, var(--space-6));
+}
+
+/* Ends at the keyboard of Figma, or higher on a shorter screen, so no phone has to move the page when it opens. */
+.main {
+  --keyboard: 320px; /* an iPhone keyboard with its row of suggestions */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: min(421px, 100svh - var(--keyboard) - var(--size-header));
+  padding: var(--gap) var(--gutter);
+}
+
+.cube {
+  position: relative;
+  isolation: isolate;
+  height: var(--size-cube-small);
+}
+
+.cube::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -150%;
+  background: var(--gradient-halo);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.cube[data-awake='true']::before {
+  opacity: 1;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: calc(var(--content-width) - 2 * var(--gutter));
+  padding-top: calc(var(--gap) + var(--space-2));
+}
+
+.prompt {
+  font-size: var(--text-prompt);
+  line-height: var(--text-prompt-leading);
+  text-align: center;
+}
+
+@media (min-width: 48em) and (min-height: 35em) {
+  .main {
+    justify-content: center;
+    min-height: calc(100dvh - var(--size-header));
+    padding-bottom: calc(var(--size-header) + var(--space-12));
+  }
+
+  .step {
+    flex: none;
+    gap: var(--space-12);
+  }
+}
