@@ -1,0 +1,198 @@
+.opinions {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-body);
+  text-shadow: var(--shadow-text);
+  pointer-events: none;
+}
+
+.opinions li {
+  position: absolute;
+  z-index: 2;
+  will-change: transform; /* without a layer, slow text jumps from pixel to pixel */
+  animation: opinion-in var(--duration-slow) var(--ease-out) 3s backwards; /* only when the scene never starts */
+}
+
+.opinions li:nth-child(odd) {
+  transform-origin: left;
+}
+
+.opinions li:nth-child(even) {
+  transform-origin: right;
+}
+
+.opinions p {
+  margin: 0;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+}
+
+/* A lit copy of the word. The slash hides it from screen readers, and home-scene.ts moves --light. */
+.word::after {
+  content: attr(data-word) / '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-light) calc(var(--light, -999px) - var(--size-light) / 2) 0 / var(--size-light) 100%
+    no-repeat;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.opinions li:nth-child(1) {
+  top: 5.9%;
+  left: var(--gutter);
+}
+
+.opinions li:nth-child(2) {
+  top: 20%;
+  right: 29px;
+  text-align: right;
+}
+
+.opinions li:nth-child(3) {
+  top: 41%;
+  left: var(--gutter);
+}
+
+.opinions li:nth-child(4) {
+  top: 63.1%;
+  right: 31px;
+  text-align: right;
+}
+
+.opinions li:nth-child(5) {
+  top: 84.8%;
+  left: var(--gutter);
+  max-width: 17.6em;
+}
+
+.opinions[data-speaking] li {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opinions li {
+    animation: none;
+  }
+}
+
+@keyframes opinion-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* All letters in one circle around the cube, drawn by ring-canvas.ts. */
+.ring {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ring[data-formed] {
+  visibility: visible;
+}
+
+.ring canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.ring .front {
+  z-index: 2;
+}
+
+/* Next to the cube instead of on it, at least 50px from its outline. */
+@media (min-width: 64em) {
+  .opinions {
+    line-height: 1.45;
+    color: var(--color-text-quiet);
+  }
+
+  .opinions li:nth-child(n) {
+    display: grid;
+    align-content: center;
+    font-size: calc(1.0625rem * (1 + var(--depth) * 0.12));
+    width: max-content;
+    max-width: calc(50vw - var(--from-middle) - 2 * var(--gutter));
+    height: 2lh; /* the same box for one and two lines */
+    margin: -1lh 0 0;
+    text-wrap: balance;
+  }
+
+  .opinions li:nth-child(odd) {
+    right: calc(50% + var(--from-middle));
+    left: auto;
+    text-align: right;
+    transform-origin: right;
+  }
+
+  .opinions li:nth-child(even) {
+    right: auto;
+    left: calc(50% + var(--from-middle));
+    text-align: left;
+    transform-origin: left;
+  }
+
+  .opinions li:nth-child(1) {
+    --from-middle: 200px;
+    --depth: 0.6;
+
+    top: 17%;
+  }
+
+  .opinions li:nth-child(2) {
+    --from-middle: 168px;
+    --depth: -0.4;
+
+    top: 12%;
+  }
+
+  .opinions li:nth-child(3) {
+    --from-middle: 210px;
+    --depth: -0.5;
+
+    top: 49%;
+  }
+
+  .opinions li:nth-child(4) {
+    --from-middle: 212px;
+    --depth: 0.9;
+
+    top: 64%;
+  }
+
+  .opinions li:nth-child(5) {
+    --from-middle: 162px;
+    --depth: 0.1;
+
+    top: 92%;
+    max-width: 17.6em;
+  }
+}
+
+/* Very large text no longer fits around the cube, so it becomes a plain list. */
+@media (max-width: 18em) {
+  .opinions {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    padding-inline: var(--gutter);
+  }
+
+  .opinions li:nth-child(n) {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    text-align: start;
+  }
+}
