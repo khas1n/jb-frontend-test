@@ -1,0 +1,42 @@
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-press) ease;
+}
+
+.subtle {
+  background: var(--color-surface-subtle);
+  box-shadow: var(--shadow-control);
+}
+
+.bare {
+  background: transparent;
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .subtle:hover {
+    background: var(--color-ring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton:active {
+    transform: none;
+    opacity: 0.8;
+  }
+}
