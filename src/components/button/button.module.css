@@ -1,0 +1,100 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-on-light);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-press) ease;
+}
+
+.accent {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-accent);
+}
+
+/* Rests outside the button. A screen can move it with --sheen, from 0 (left) to 1 (right). */
+.accent::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--gradient-sheen);
+  opacity: 0.6;
+  transform: translateX(calc(-100% + var(--sheen, 0) * 200%));
+  will-change: transform;
+}
+
+.accent:focus-visible::before {
+  animation: sheen 900ms ease-in-out;
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.outline {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.light {
+  background: var(--color-surface-light);
+  box-shadow: 0 0 0 var(--space-2) var(--color-ring);
+}
+
+.light:focus-visible {
+  outline-offset: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accent:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .accent:hover::before {
+    animation: sheen 900ms ease-in-out;
+  }
+
+  .outline:hover {
+    background: var(--color-surface-subtle);
+  }
+
+  .light:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent::before {
+    display: none;
+  }
+
+  .button:active {
+    transform: none;
+    opacity: 0.8;
+  }
+}

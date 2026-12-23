@@ -1,0 +1,83 @@
+.submit {
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  opacity: 0.5;
+  fill: rgb(255 255 255 / 60%);
+  stroke: white;
+  transition:
+    opacity var(--duration-base) ease,
+    fill var(--duration-base) ease,
+    stroke var(--duration-base) ease;
+}
+
+.submit rect {
+  stroke: none;
+}
+
+.submit[data-ready='true'] {
+  opacity: 1;
+  fill: var(--color-accent);
+  stroke: var(--color-on-light);
+}
+
+.submit[data-ready='true'] path {
+  animation: hop 420ms var(--ease-out);
+}
+
+@keyframes hop {
+  35% {
+    transform: translateY(-4px);
+  }
+}
+
+.submit[data-ready='true'] .leaving {
+  animation: leave var(--duration-base) ease-in forwards;
+}
+
+@keyframes leave {
+  to {
+    transform: translateY(-24px);
+  }
+}
+
+.arriving {
+  animation: arrive var(--duration-base) ease 160ms backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.spinner {
+  stroke-dasharray: 16 47;
+  transform-origin: center;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit[data-ready='true'] path {
+    animation: none;
+  }
+
+  .submit .leaving {
+    display: none;
+  }
+
+  .spinner {
+    animation: pulse 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
